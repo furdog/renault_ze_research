@@ -75,11 +75,11 @@ Based on temporal analysis, i've found pretty much every value range:
 ```c
 | 0x155, BMS, 10ms period, essential                                                                | Brief
 | B0        | B1        | B2        | B3          | B4        | B5         | B6         | B7        | Byte index
-| 1111 1111 | 1000 1111 | 1111 1111 | 10 01 01 00 | 1111 1111 | 1111 1 000 | 0000 000 1 | 1111 1111 | Initial value
-| AAAA AAAA | ???? BBBB | BBBB BBBB | ?? ?? ?? ?? | CCCC CCCC | CCCC C ??? | ???? ??? D | DDDD DDDD | Decoded signal bits
-  |-------|   |--| |--------------|   || || || ||   |----------------| |------------| |-----------|
-  |           |    |                  |  |  |  |    |                  |              |
-  |           |    Current,           |  |  |  |    SOC, 0.02% p/b     ?, static      Voltage, 0.5V p/b
+| 1111 1111 | 1000 1111 | 1111 1111 | 10 01 01 00 | 1111 1111 | 1111 1 000 | 0000 00 11 | 1111 1111 | Initial value
+| AAAA AAAA | ???? BBBB | BBBB BBBB | ?? ?? ?? ?? | CCCC CCCC | CCCC C ??? | ???? ?? DD | DDDD DDDD | Decoded signal bits
+  |-------|   |--| |--------------|   || || || ||   |----------------| |-----------| |-------------|
+  |           |    |                  |  |  |  |    |                  |             |
+  |           |    Current,           |  |  |  |    SOC, 0.02% p/b     ?, static     Voltage, 0.5V p/b
   |           |    0.25A p/b,         |  |  |  |
   |           |    -500A offset       |  |  |  ?, static
   |           |                       |  |  |

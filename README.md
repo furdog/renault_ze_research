@@ -1,11 +1,17 @@
 # Renault ZE research
 
-> **TLDR** for those who hates long texts:
+> [!IMPORTANT]
+> **WIP** The repository currently is in work in progress state
 >
-> CAN analysis results are available as ASCII diagrams.
+> **TLDR** for those who hates long texts:<br>
+> CAN analysis results are available as `ASCII` diagrams.<br>
 > See also `Conventions` section for more details.
 >
 > Logs are available at `logs/` and fully documented (see: `logs/README.md`)
+
+> [!NOTE]
+No LLM has been used in this research. All the data gained below is
+my own effort.
 
 Researching various renault ZE vehicles, since there's not much info
 about of them on the internet. And it's either very fragmented, incorrect
@@ -63,11 +69,42 @@ which also interfaces with Css32clara, not a standalone charger.
 Both projects are somewhat poorly documented and there's no publicly available
 pcb layout. `I am sorry :(`
 
-## Battery (WIP)
+### Frame 0x1C7 (WIP)
+### Frame 0x428 (WIP)
+### Frame 0x429 (WIP)
+### Frame 0x4F7 (WIP)
 
-Battery initializes with message:
+### Frame 0x42F (WIP)
+Introduced in Z.E. 33 models (from around 2017 onward)
 
-> 0x155: FF 8F FF 94 FF F8 03 FF
+The initial research is based on logs:
+1. `ch1_20261208_161206_SLEEP_CHARGE_START_STOP_SLEEP.csv`
+
+After wake up:
+> FF AE FF FF FF F8 
+
+```C
+| 0x42F, BCB, 100ms period, significance is unknown                      | Brief
+| B0        | B1         | B2        | B3         | B4        | B5        | Byte index
+| 1111 1111 | 1 010 1110 | 1111 1111 | 11 11 1111 | 1111 1111 | 1111 1000 | Initial value
+| GGGG GGGG | G ??? ?BB? | FFFF FFFF | FF ?? AA?? | A??? EEEE | EEEE EEEE | Signal ID
+  |-----------| |------|   |------------| |------------| |--------------|
+  |             |||  ||    |              |              |
+  ?, integer    ||/  |/    ?, integer     ?, Flags       ?, integer
+                |/   |
+                |    ?, Charger sign blinks on dash if 11b (00b doesn't)
+                |
+                ?, Static
+```
+
+Temporal behaviour:
+(WIP)
+
+## Battery
+
+### Frame 0x155
+After wake up:
+> FF 8F FF 94 FF F8 03 FF
 
 It's pretty clear what ranges are used for each signal.
 Based on temporal analysis, i've found pretty much every value range:
@@ -76,8 +113,8 @@ Based on temporal analysis, i've found pretty much every value range:
 | 0x155, BMS, 10ms period, essential                                                                | Brief
 | B0        | B1        | B2        | B3          | B4        | B5         | B6         | B7        | Byte index
 | 1111 1111 | 1000 1111 | 1111 1111 | 10 01 01 00 | 1111 1111 | 1111 1 000 | 0000 00 11 | 1111 1111 | Initial value
-| AAAA AAAA | ???? BBBB | BBBB BBBB | ?? ?? ?? ?? | CCCC CCCC | CCCC C ??? | ???? ?? DD | DDDD DDDD | Decoded signal bits
-  |-------|   |--| |--------------|   || || || ||   |----------------| |-----------| |-------------|
+| AAAA AAAA | ???? BBBB | BBBB BBBB | EE ?? FF ?? | CCCC CCCC | CCCC C ??? | ???? ?? DD | DDDD DDDD | Signal ID
+  |-------|   |--| |--------------|   |/ |/ |/ |/   |----------------| |-----------| |------------|
   |           |    |                  |  |  |  |    |                  |             |
   |           |    Current,           |  |  |  |    SOC, 0.02% p/b     ?, static     Voltage, 0.5V p/b
   |           |    0.25A p/b,         |  |  |  |
@@ -103,6 +140,24 @@ it via MITM attack changes BCB charging output by this value.
 
 Other values needs a lot of research.
 
-The initial research for `0x155` was based on logs:<br>
-`ch1_20261208_161206_SLEEP_CHARGE_START_STOP.scv` and<br>
-`ch1_20261208_161206_SLEEP_CHARGE_START_STOP_SLEEP.csv`
+The initial research for `0x155` was based on logs:
+1. `ch1_20261208_161206_SLEEP_CHARGE_START_STOP.scv` and
+2. `ch1_20261208_161206_SLEEP_CHARGE_START_STOP_SLEEP.csv`
+
+> 10.12.2026
+
+Temporal behaviour:
+- Signals `B` and `D` switch from initial state to working state in about<br>
+`1.03466s` for `log #1` after wake up.<br>
+`1.03665s` for `log #2`
+
+- Signals `A` and `C` switches from initial state to working state in about<br>
+`1.10458s` for `log #1` after wake up.<br>
+`1.10657`  for `log #2`
+
+- Signal `E` Switches from initial state to `01b` in about<br>
+`1.46612s` for `log #1` after wake up.<br>
+`1.46839`  for `log #2`
+
+- (Unconfirmed) Signal `F` have been shown to indicate some sort of fault.
+It's not withing repository logs yet.

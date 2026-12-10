@@ -1,5 +1,6 @@
 ## Vehicle setup
 Fully working Kangoo ZE vehicle with AC unit.
+Z.E. 33 model (from around 2017 onward)
 
 ## Log structure
 Every log contains can sniffer channel number (not important),

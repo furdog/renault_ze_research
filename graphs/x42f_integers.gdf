@@ -1,0 +1,3 @@
+Z,42f,ffffffff,-35,9,N,0,0.1,1,-1,169,10,76,ac_current,128,128,128,0,N,0,1,x42F,ac_current,-1
+Z,42f,ffffffff,-23,10,N,0,0.5,1,-1,94,18,171,ac_voltage,128,128,128,0,N,0,1,x42F,ac_voltage,-1
+Z,42f,ffffffff,-7,9,N,0,1,1,-1,110,145,24,unkn_int_0,128,128,128,0,N,0,1,x42F,unkn_int_0,-1

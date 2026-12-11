@@ -8,6 +8,8 @@
 > See also `Conventions` section for more details.
 >
 > Logs are available at `logs/` and fully documented (see: `logs/README.md`)
+>
+> DBC file is available `renault_ze.dbc`
 
 > [!NOTE]
 No LLM has been used in this research. All the data gained below is
@@ -41,6 +43,10 @@ Every message will be displayed in ASCII diagram
   For example for `0.25A p/b` and `-500A` offset,
   a raw binary integer value of `2026` will contain:
   `2026 * 0.5 - 500 = 6.5`. Which means `6.5A`.
+
+Every message must be documented with the next sections:
+`After wake up`, `Diagram`, `Interpretation`,
+`Temporal behaviour`, `Relationships`
 
 ## Charging
 
@@ -80,35 +86,58 @@ Introduced in Z.E. 33 models (from around 2017 onward)
 The initial research is based on logs:
 1. `ch1_20261208_161206_SLEEP_CHARGE_START_STOP_SLEEP.csv`
 
-After wake up:
+#### After wake up
 > FF AE FF FF FF F8 
 
+#### Diagram
 ```C
-| 0x42F, BCB, 100ms period, significance is unknown                      | Brief
+| 0x42F, BCB, 100ms period, significance is unknown                       | Brief
 | B0        | B1         | B2        | B3         | B4        | B5        | Byte index
 | 1111 1111 | 1 010 1110 | 1111 1111 | 11 11 1111 | 1111 1111 | 1111 1000 | Initial value
-| GGGG GGGG | G ??? ?BB? | FFFF FFFF | FF ?? AA?? | A??? EEEE | EEEE EEEE | Signal ID
-  |-----------| |------|   |------------| |------------| |--------------|
+| GGGG GGGG | G ??? ?BB? | FFFF FFFF | FF ?? AA?? | A??? EEEE | EEEE E??? | Signal ID
+  |-----------| |------|   |------------| |------------| |-----------|
   |             |||  ||    |              |              |
-  ?, integer    ||/  |/    ?, integer     ?, Flags       ?, integer
-                |/   |
+  ?, integer    ||/  |/    AC Voltage     ?, Flags       AC Current 0.1A p/b
+                |/   |     0.5V p/b
+                |    |
                 |    ?, Charger sign blinks on dash if 11b (00b doesn't)
                 |
                 ?, Static
 ```
 
-Temporal behaviour:
+#### Interpretation
+I've found value that corresponds to current. Not sure if it's DC or AC current
+component though... 1/18 divisor looks strange for DC, So i decided to use
+1/10divisor which looks more plausible and fits AC current.
+At the start and at the end both values are set to maximum.
+Either invalidated, or multiplexed, or set to -1?
+
+I've found that `F` does looks like an `AC` grid voltage
+The signal `G` does repeat `AC` grid voltage by some degree. What's that?
+
+#### Temporal behaviour
+`G` and `F` and `E` are clearly integer values. Looks like they're related
+to charger current/voltage/power or some other `sensor` parameters.
+
+Ranges `A` and `B` contain binary flags.
+
+#### Relationships
+Signals `G` and `B` and `A` are changed at the same time.
+Singal `E` is related to battery current in `0x155` message.
+Signal `G` is closely related to signal `F`
+
 (WIP)
 
 ## Battery
 
 ### Frame 0x155
-After wake up:
+#### After wake up
 > FF 8F FF 94 FF F8 03 FF
 
 It's pretty clear what ranges are used for each signal.
 Based on temporal analysis, i've found pretty much every value range:
 
+#### Diagram
 ```c
 | 0x155, BMS, 10ms period, essential                                                                | Brief
 | B0        | B1        | B2        | B3          | B4        | B5         | B6         | B7        | Byte index
@@ -127,6 +156,7 @@ Based on temporal analysis, i've found pretty much every value range:
                                       ? (Latches from 10b to 01b at start)
 ```
 
+#### Interpretation
 What i lack here is the exact meaning of every value.
 
 though pretty much everything works correctly on practice.
@@ -146,7 +176,7 @@ The initial research for `0x155` was based on logs:
 
 > 10.12.2026
 
-Temporal behaviour:
+#### Temporal behaviour
 - Signals `B` and `D` switch from initial state to working state in about<br>
 `1.03466s` for `log #1` after wake up.<br>
 `1.03665s` for `log #2`
@@ -161,3 +191,7 @@ Temporal behaviour:
 
 - (Unconfirmed) Signal `F` have been shown to indicate some sort of fault.
 It's not withing repository logs yet.
+
+#### Relationships
+Signals `B` and `D` are changed at the same time
+Signals `A` and `C` are changed at the same time

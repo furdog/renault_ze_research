@@ -1,0 +1,67 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: BMS BCB
+
+
+BO_ 341 x155: 8 BMS
+ SG_ allowed_charge_power : 7|8@0+ (0.33333333333,0.333) [0|85] "kW" Vector__XXX
+ SG_ flags0 : 15|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ current : 11|12@0+ (0.25,-500) [-500|500] "A" Vector__XXX
+ SG_ flags1 : 31|8@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ soc : 39|13@0+ (0.02,0) [0|163] "%" Vector__XXX
+ SG_ unkn0 : 42|9@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ voltage : 49|10@0+ (0.5,0) [0|511] "V" Vector__XXX
+
+BO_ 1071 x42F: 8 BCB
+ SG_ unkn_int_0 : 7|9@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ unkn_flags_0 : 14|7@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ac_voltage : 23|10@0+ (0.5,0) [0|511] "V" Vector__XXX
+ SG_ unkn_flags_1 : 29|10@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ac_current : 35|9@0+ (0.1,0) [0|0] "A" Vector__XXX
+ SG_ unkn_field_0 : 42|3@0+ (1,0) [0|0] "" Vector__XXX
+
+
+
+CM_ BU_ BMS "Default node if none specified";
+BA_DEF_ BO_  "GenMsgBackgroundColor" STRING ;
+BA_DEF_ BO_  "GenMsgForegroundColor" STRING ;
+BA_DEF_ BO_  "matchingcriteria" INT 0 0;
+BA_DEF_ BO_  "filterlabeling" INT 0 0;
+BA_DEF_DEF_  "GenMsgBackgroundColor" "";
+BA_DEF_DEF_  "GenMsgForegroundColor" "";
+BA_DEF_DEF_  "matchingcriteria" 0;
+BA_DEF_DEF_  "filterlabeling" 1;
+

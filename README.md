@@ -75,7 +75,47 @@ which also interfaces with Css32clara, not a standalone charger.
 Both projects are somewhat poorly documented and there's no publicly available
 pcb layout. `I am sorry :(`
 
-### Frame 0x1C7 (WIP)
+### Frame 0x1C7
+Older vehicles have 4 bytes length.
+6 bytes Introduced in Z.E. 33 models (from around 2017 onward)
+
+The initial research is based on logs:
+1. `ch1_20261208_161206_SLEEP_CHARGE_START_STOP_SLEEP.csv`
+2. `ch1_20261208_164804_CHARGE_START_FROM_SLLEP.csv`
+
+#### After wake up
+> 00 83 FF CE FE 00
+
+#### Diagram
+```C
+| 0x1C7, BCB, 10ms period, essential                                           | Brief
+| B0          | B1          | B2        | B3          | B4         | B5        | Byte index
+| 00 00 00 00 | 10 00 00 11 | 1111 1111 | 11 00 111 0 | 1111 111 0 | 0000 0000 | Initial value
+| AA AA AA AA | AA AA AA ?? | ???? ???? | ?? ?? BBB ? | CCCC CCC ? | ???? ???? | Signal ID
+  || || || ||   || || || |-----------------| || |-| |   |------| |-----------|
+  |/ |/ |/ |/   |/ |/ |/ |                   |/ |   |   |        |
+  |  |  |  |    |  |  |  ?, Static           |  |   |   PWM?,    ?, Static
+  |  |  |  |    |  |  |                      |  |   |   %p/b 
+  |  |  |  |    |  |  |                      |  |   |    
+  Loolks like some unknown                   |  |   ?, Static
+  sensor statuses                            |  |
+  00b - no data available                    | BCB state
+  10b - status OK                            |
+  01b - unknown/fault?                       ?, Static
+  11b - unknown/fault?                       
+```
+
+#### Interpretation
+I've found that BCB state has few possible values:
+- `001b` - Looks like connector is plugged in?
+- `010b` - Actively charging
+- `100b` - No connector plugged in?
+
+At the same time when connector goes missing, signal `C`
+is set to `1111111b`.
+
+Looks like signal `C` may report `PWM` value, but unconfirmed.
+
 ### Frame 0x428 (WIP)
 ### Frame 0x429 (WIP)
 ### Frame 0x4F7 (WIP)
@@ -106,6 +146,11 @@ The initial research is based on logs:
 ```
 
 #### Interpretation
+`G` and `F` and `E` are clearly integer values. Looks like they're related
+to charger current/voltage/power or some other `sensor` parameters.
+
+Ranges `A` and `B` contain binary flags.
+
 I've found value that corresponds to current. Not sure if it's DC or AC current
 component though... 1/18 divisor looks strange for DC, So i decided to use
 1/10divisor which looks more plausible and fits AC current.
@@ -116,10 +161,23 @@ I've found that `F` does looks like an `AC` grid voltage
 The signal `G` does repeat `AC` grid voltage by some degree. What's that?
 
 #### Temporal behaviour
-`G` and `F` and `E` are clearly integer values. Looks like they're related
-to charger current/voltage/power or some other `sensor` parameters.
+- Signals `G` and `B` and `A` switch from initial state to working state after
+first frame.
+- Signals `F` and `E` switch from initial state to working state in about<br>
+`0.86s` for `log #1` after wake up.
 
-Ranges `A` and `B` contain binary flags.
+- Signal `E` switches from working state to zero state after<br>
+`12.46249s` for `log #1` after wake up.
+- Signal `G` switches from working state to zero state after<br>
+`12.66261s` for `log #1` after wake up.
+- Signal `F` switches from working state to zero state after<br>
+`12.76267s` for `log #1` after wake up.
+(Charging ends? #1)
+
+- Signal `A` switch from working state to zero state after<br>
+`15.26415s` for `log #1` after wake up. Sinal `F` is set to maximum value.
+And the next frame after(`15.36421s`), `E` is set to maximum value.
+(Plug released? #2)
 
 #### Relationships
 Signals `G` and `B` and `A` are changed at the same time.

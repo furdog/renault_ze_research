@@ -4,8 +4,11 @@
 > **WIP** The repository currently is in work in progress state
 >
 > **TLDR** for those who hates long texts:<br>
-> CAN analysis results are available as `ASCII` diagrams.<br>
-> See also `Conventions` section for more details.
+> ~~CAN analysis results are available as `ASCII` diagrams.~~<br>
+> ~~See also `Conventions` section for more details.~~
+>
+> CAN Analysis is now moved to `renault_ze.dbc`.
+> Use any dbc viewer to observe results.
 >
 > Logs are available at `logs/` and fully documented (see: `logs/README.md`)
 >
@@ -27,7 +30,27 @@ was poorly documented and I didn't know if I can trust the results anyways.
 So this is my attempt to make it fresh and clear with properly documented
 research.
 
+## General observations
+> 28.12.2026
+
+Pretty much every Renault ZE message MAY contain binary status signals.
+Such signals are often encoded in two bits. Their meaning is usually next:
+- 0: "UNSET" `# It usually means that value is not present in system. `
+- 1: "FALSE"
+- 2: "TRUE"
+- 3: "INVALID". `# Set during initialization, or while some critical error`
+I have decided to name every unknown signal like this with "latch_unk(0..9)"
+prefix. I have not applied this rule to older signals yet.
+
+Almost every integer is unsigned. And if signed -
+offset is often used rather than conventional sign bit.
+Don't expect data to be byte aligned. It's pretty much unaligned and abuses
+non-standard 7-9-13bit signals, which makes reverse engineering significally
+harder since data packed very tightly.
+
 ## Conventions
+> This section and everything below it is considered outdated since 28.12.2026
+> and will no longer receive significant updates. See header for more info.
 
 Every message will be displayed in ASCII diagram
 
@@ -49,6 +72,8 @@ Every message must be documented with the next sections:
 `Temporal behaviour`, `Relationships`
 
 ## Charging
+> This section and everything below it is considered outdated since 28.12.2026
+> and will no longer receive significant updates. See header for more info.
 
 ### Prologue
 
@@ -76,6 +101,9 @@ Both projects are somewhat poorly documented and there's no publicly available
 pcb layout. `I am sorry :(`
 
 ### Frame 0x1C7
+> This section and everything below it is considered outdated since 28.12.2026
+> and will no longer receive significant updates. See header for more info.
+
 Older vehicles have 4 bytes length.
 6 bytes Introduced in Z.E. 33 models (from around 2017 onward)
 
@@ -94,7 +122,7 @@ The initial research is based on logs:
 | AA AA AA AA | AA AA AA ?? | ???? ???? | ?? ?? BBB ? | CCCC CCC ? | ???? ???? | Signal ID
   || || || ||   || || || |-----------------| || |-| |   |------| |-----------|
   |/ |/ |/ |/   |/ |/ |/ |                   |/ |   |   |        |
-  |  |  |  |    |  |  |  ?, Static           |  |   |   PWM?,    ?, Static
+  |  |  |  |    |  |  |  ?, Static           |  |   |   PWM,     ?, Static
   |  |  |  |    |  |  |                      |  |   |   %p/b 
   |  |  |  |    |  |  |                      |  |   |    
   Loolks like some unknown                   |  |   ?, Static
@@ -114,15 +142,21 @@ I've found that BCB state has few possible values:
 At the same time when connector goes missing, signal `C`
 is set to `1111111b`.
 
-Looks like signal `C` may report `PWM` value, but unconfirmed.
+The signal `C` does report `PWM` value in percentage, It's been confirmed.
 
 I've also have found that vehicle doesn't really care much about this message
 
 ### Frame 0x428
+> This section and everything below it is considered outdated since 28.12.2026
+> and will no longer receive significant updates. See header for more info.
+
 7 byte dlc in old vehicles
 8 byte dlc in in Z.E. 33 models (from around 2017 onward)
 
 ### Frame 0x429
+> This section and everything below it is considered outdated since 28.12.2026
+> and will no longer receive significant updates. See header for more info.
+
 Static for all vehicles. Importance has not been proven.
 Not found in Z.E. 33 models (from around 2017 onward)
 
@@ -130,8 +164,13 @@ Not found in Z.E. 33 models (from around 2017 onward)
 > FF FF FF FF FF 3F 3F FF
 
 ### Frame 0x4F7 (WIP)
+> This section and everything below it is considered outdated since 28.12.2026
+> and will no longer receive significant updates. See header for more info.
 
 ### Frame 0x42F
+> This section and everything below it is considered outdated since 28.12.2026
+> and will no longer receive significant updates. See header for more info.
+
 Introduced in Z.E. 33 models (from around 2017 onward)
 
 The initial research is based on logs:
@@ -200,6 +239,9 @@ Signal `G` is closely related to signal `F`
 ## Battery
 
 ### Frame 0x155
+> This section and everything below it is considered outdated since 28.12.2026
+> and will no longer receive significant updates. See header for more info.
+
 #### After wake up
 > FF 8F FF 94 FF F8 03 FF
 

@@ -1,0 +1,16 @@
+BasedOnStyle: LLVM
+IndentWidth: 8
+UseTab: Always
+ColumnLimit: 79
+
+IndentCaseLabels: false
+BreakBeforeBraces: Linux
+AllowShortIfStatementsOnASingleLine: false
+
+AlignConsecutiveAssignments:
+  Enabled: true
+  AlignCompound: true
+AlignConsecutiveDeclarations: true
+
+# This option sometimes is buggy.
+#AlignArrayOfStructures: Right

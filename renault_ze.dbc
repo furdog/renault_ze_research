@@ -132,6 +132,16 @@ BO_ 1093 x445: 8 BMS
  SG_ unk1 : 54|7@0+ (1,0) [0|0] "" Vector__XXX
 
 BO_ 417 x1A1: 8 PEB
+ SG_ precharge_voltage : 7|10@0+ (0.02,0) [0|15] "V" Vector__XXX
+ SG_ f_unk0 : 13|5@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ unk1 : 8|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ f_unk2 : 16|6@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ f_unk3 : 26|7@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ f_unk4 : 35|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ latch_unk5 : 33|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ unk6 : 47|10@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ unk7 : 53|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ unk8 : 49|10@0+ (1,0) [0|0] "" Vector__XXX
 
 
 
@@ -173,6 +183,14 @@ in PRE state it waits unless charged. Definitely related to x1A1";
 CM_ SG_ 1062 unk3 "???";
 CM_ BO_ 1093 "LBC2";
 CM_ SG_ 1093 key_answer "55/AA";
+CM_ SG_ 417 precharge_voltage "Looks like this is some sort of precharge voltage ADC.";
+CM_ SG_ 417 unk1 "Looks like some sort of signed integer. Unknown";
+CM_ SG_ 417 f_unk3 "Some sort of integer or mask. Unknown. Not changed gradually.";
+CM_ SG_ 417 f_unk4 "Unknown. Latch?";
+CM_ SG_ 417 latch_unk5 "Latch. Unknown";
+CM_ SG_ 417 unk7 "Unknown unsigned integer value. 4 bit.
+Rises rapidly after precharge voltage drops.";
+CM_ SG_ 417 unk8 "Static";
 BA_DEF_ BO_  "GenMsgBackgroundColor" STRING ;
 BA_DEF_ BO_  "GenMsgForegroundColor" STRING ;
 BA_DEF_ BO_  "matchingcriteria" INT 0 0;
@@ -242,4 +260,10 @@ VAL_ 1093 max_batt_temp 127 "INVALID" ;
 VAL_ 1093 max_cell 511 "INVALID" ;
 VAL_ 1093 min_cell 511 "INVALID" ;
 VAL_ 1093 unk1 0 "OK" ;
+VAL_ 417 f_unk0 1 "OK" ;
+VAL_ 417 f_unk2 2 "OK" ;
+VAL_ 417 f_unk4 1 "OK" ;
+VAL_ 417 latch_unk5 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 417 unk6 50 "OK" ;
+VAL_ 417 unk8 30 "OK" ;
 

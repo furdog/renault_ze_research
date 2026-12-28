@@ -33,29 +33,146 @@ NS_ :
 
 BS_:
 
-BU_: BMS BCB
+BU_: BMS BCB EVC PEB
 
 
 BO_ 341 x155: 8 BMS
  SG_ allowed_charge_power : 7|8@0+ (0.33333333333,0.333) [0|85] "kW" Vector__XXX
- SG_ flags0 : 15|4@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ f_unkn0 : 15|4@0+ (1,0) [0|0] "" Vector__XXX
  SG_ current : 11|12@0+ (0.25,-500) [-500|500] "A" Vector__XXX
- SG_ flags1 : 31|8@0+ (1,0) [0|1] "" Vector__XXX
- SG_ soc : 39|13@0+ (0.02,0) [0|163] "%" Vector__XXX
+ SG_ f_offline : 31|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ f_unkn1 : 29|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ f_err0 : 27|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ f_unkn3 : 25|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ soc : 39|13@0+ (0.02,0) [0|127] "%" Vector__XXX
  SG_ unkn0 : 42|9@0+ (1,0) [0|0] "" Vector__XXX
- SG_ voltage : 49|10@0+ (0.5,0) [0|511] "V" Vector__XXX
+ SG_ voltage : 49|10@0+ (0.5,0) [0|510] "V" Vector__XXX
 
 BO_ 1071 x42F: 8 BCB
  SG_ unkn_int_0 : 7|9@0+ (1,0) [0|0] "" Vector__XXX
  SG_ unkn_flags_0 : 14|7@0+ (1,0) [0|0] "" Vector__XXX
- SG_ ac_voltage : 23|10@0+ (0.5,0) [0|511] "V" Vector__XXX
+ SG_ ac_voltage : 23|10@0+ (0.5,0) [0|510] "V" Vector__XXX
  SG_ unkn_flags_1 : 29|10@0+ (1,0) [0|0] "" Vector__XXX
- SG_ ac_current : 35|9@0+ (0.1,0) [0|0] "A" Vector__XXX
+ SG_ ac_current : 35|9@0+ (0.1,0) [0|51] "A" Vector__XXX
  SG_ unkn_field_0 : 42|3@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 455 x1C7: 8 BCB
+ SG_ sensor_status_flags : 7|14@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ status : 27|3@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ PWM : 39|7@0+ (1,0) [0|100] "%" Vector__XXX
+
+BO_ 1065 x429: 8 BCB
+
+BO_ 1059 x423: 8 EVC
+ SG_ unk0 : 7|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ ETS : 5|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ ignition_on : 3|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ wake_up_control : 1|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ wake_up_trigger : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ dcdc_setpoint : 14|7@0+ (0.46666666667,0) [0|15] "V" Vector__XXX
+ SG_ quick_drop_counter : 23|14@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ dcdc_active : 25|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ lbc1_key : 39|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ bcb_request : 47|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ unk1 : 44|5@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ lbc2_key : 55|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ voltage_12V : 63|8@0+ (0.066666666667,0) [0|15] "V" Vector__XXX
+
+BO_ 1060 x424: 8 BMS
+ SG_ f_cell_undervolt : 7|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ f_hvbatt_ir_sens_fault : 5|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ f_hvbatt_undervolt : 3|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ EOCR : 1|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ f_hvbatt_overcurrent : 15|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ f_hvbatt_overtemp : 13|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ f_hvbatt_overvoltage : 11|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ f_cell_overvoltage : 9|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ max_input_power : 23|8@0+ (0.5,0) [0|127] "kW" Vector__XXX
+ SG_ max_output_power : 31|8@0+ (0.5,0) [0|127] "kW" Vector__XXX
+ SG_ batt_temp : 39|8@0+ (1,-40) [-40|86] "C" Vector__XXX
+ SG_ batt_soh : 47|8@0+ (1,0) [0|127] "%" Vector__XXX
+ SG_ key_answer : 55|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ max_batt_temp : 63|8@0+ (1,-40) [-40|86] "C" Vector__XXX
+
+BO_ 1061 x425: 8 BMS
+ SG_ unk0 : 7|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ hv_battery_state : 5|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ contactor_open : 2|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ remaining_capacity : 0|9@0+ (0.1,0) [0|51.1] "kWh" Vector__XXX
+ SG_ IDA : 23|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ unk1 : 21|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SM1F : 19|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ unk2 : 17|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ hv_iso_resistance : 31|14@0+ (100,0) [0|1638200] "Ohm" Vector__XXX
+ SG_ max_cell : 33|9@0+ (10,1000) [0|6100] "mV" Vector__XXX
+ SG_ unk3 : 40|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ min_cell : 48|9@0+ (10,1000) [0|6100] "mV" Vector__XXX
+
+BO_ 1062 x426: 8 EVC
+ SG_ unk0 : 7|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ OT : 15|3@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ wake_up_active : 12|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ unk1 : 10|9@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ relay_state : 17|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ odometer : 31|24@0+ (1,0) [0|0] "km" Vector__XXX
+ SG_ unk2 : 55|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ unk3 : 63|8@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1093 x445: 8 BMS
+ SG_ RTS : 7|2@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ unk0 : 5|6@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ SM1F : 15|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ HVBF1 : 13|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ HVBF2 : 11|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ HVBPC : 9|2@0+ (1,0) [0|2] "" Vector__XXX
+ SG_ key_answer : 23|8@0+ (1,0) [0|0] "" Vector__XXX
+ SG_ max_batt_temp : 31|7@0+ (1,0) [-40|86] "C" Vector__XXX
+ SG_ max_cell : 24|9@0+ (10,1000) [0|6100] "mV" Vector__XXX
+ SG_ min_cell : 47|9@0+ (10,1000) [0|6100] "mV" Vector__XXX
+ SG_ unk1 : 54|7@0+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 417 x1A1: 8 PEB
 
 
 
 CM_ BU_ BMS "Default node if none specified";
+CM_ BO_ 341 "LBC1";
+CM_ SG_ 341 f_offline "Ready/Not ready, Online/Offline status. Not confirmed to be true.";
+CM_ SG_ 341 f_err0 "Some sort of error flag. Unconfirmed.";
+CM_ SG_ 341 soc "1% = 8192/50 (163.84). 0.02% per bit. Needs more confirmation.";
+CM_ SG_ 455 PWM "Confirmed!";
+CM_ SG_ 1059 ETS "???";
+CM_ SG_ 1059 ignition_on "APC: Ignition On State (apres contact)";
+CM_ SG_ 1059 wake_up_control "WUC: Wake up control. Unconfirmed. Turns from 11b to 00b shortly before sleep.";
+CM_ SG_ 1059 wake_up_trigger "WUT: Wake up trigger. Unconfirmed";
+CM_ SG_ 1059 dcdc_setpoint "DCDC Voltage Regulator Setpoint. 7/15V(0.4666...) per bit.
+Look's like this value has only 5 bits, which is suspected, but not confirmed.";
+CM_ SG_ 1059 quick_drop_counter "???";
+CM_ SG_ 1059 dcdc_active "DCDCA";
+CM_ SG_ 1059 lbc1_key "0x5D/0xB2";
+CM_ SG_ 1059 bcb_request "BCBSR. Unconfirmed";
+CM_ SG_ 1059 lbc2_key "0x5D/0xB2";
+CM_ SG_ 1059 voltage_12V "12V battery voltage. 1/15V(0.0666...) per bit";
+CM_ BO_ 1060 "LBC1";
+CM_ SG_ 1060 EOCR "Error of contactor relay? End of charge request? Error of charger??? Unconfirmed";
+CM_ SG_ 1060 key_answer "55/AA";
+CM_ SG_ 1060 max_batt_temp "";
+CM_ BO_ 1061 "LBC1";
+CM_ SG_ 1061 hv_battery_state "HVBS: HV battery status?
+Goes from IDLE to any other state after f_offline goes false in x155";
+CM_ SG_ 1061 contactor_open "LBCRS: HV battery contactor relay status?";
+CM_ SG_ 1062 OT "Unknown.
+Looks like OT somehow related to HVBS bits.
+
+OT 0: Vehicle is only awaken, or about to sleep DCDC is disabled
+OT 1: Vehicle is entered charge mode, DCDC enabled
+OT 3: Any other state, DCDC enabled";
+CM_ SG_ 1062 wake_up_active "WUA: Wakeup acknowledge/active/answer???";
+CM_ SG_ 1062 relay_state "PRS: Power relay/precharge state?
+in PRE state it waits unless charged. Definitely related to x1A1";
+CM_ SG_ 1062 unk3 "???";
+CM_ BO_ 1093 "LBC2";
+CM_ SG_ 1093 key_answer "55/AA";
 BA_DEF_ BO_  "GenMsgBackgroundColor" STRING ;
 BA_DEF_ BO_  "GenMsgForegroundColor" STRING ;
 BA_DEF_ BO_  "matchingcriteria" INT 0 0;
@@ -64,4 +181,65 @@ BA_DEF_DEF_  "GenMsgBackgroundColor" "";
 BA_DEF_DEF_  "GenMsgForegroundColor" "";
 BA_DEF_DEF_  "matchingcriteria" 0;
 BA_DEF_DEF_  "filterlabeling" 1;
+VAL_ 341 f_unkn0 8 "NORMAL" ;
+VAL_ 341 current 4095 "INVALID" ;
+VAL_ 341 f_offline 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 341 f_unkn1 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 341 f_err0 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 341 f_unkn3 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 341 voltage 1023 "INVALID" ;
+VAL_ 1071 ac_voltage 1023 "INVALID" ;
+VAL_ 1071 ac_current 511 "INVALID" ;
+VAL_ 455 status 1 "plugged" 2 "charging" 4 "unplugged" 7 "invalid" ;
+VAL_ 1059 unk0 0 "OK" ;
+VAL_ 1059 ETS 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1059 ignition_on 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1059 wake_up_control 0 "SLEEP" 1 "INVALID" 2 "INVALID" 3 "AWAKE" ;
+VAL_ 1059 wake_up_trigger 1 "TRUE" 0 "FALSE" ;
+VAL_ 1059 dcdc_setpoint 127 "INVALID" ;
+VAL_ 1059 dcdc_active 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1059 lbc1_key 93 "A" 178 "B" ;
+VAL_ 1059 bcb_request 7 "INVALID" 4 "STOP" 1 "CHARGE" ;
+VAL_ 1059 unk1 0 "OK" ;
+VAL_ 1059 lbc2_key 93 "A" 178 "B" ;
+VAL_ 1059 voltage_12V 255 "INVALID" ;
+VAL_ 1060 f_cell_undervolt 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1060 f_hvbatt_ir_sens_fault 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1060 f_hvbatt_undervolt 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1060 EOCR 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1060 f_hvbatt_overcurrent 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1060 f_hvbatt_overtemp 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1060 f_hvbatt_overvoltage 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1060 f_cell_overvoltage 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1060 max_input_power 255 "INVALID" ;
+VAL_ 1060 max_output_power 255 "INVALID" ;
+VAL_ 1060 batt_temp 127 "INVALID" ;
+VAL_ 1060 batt_soh 127 "INVALID" ;
+VAL_ 1060 key_answer 85 "A" 170 "B" ;
+VAL_ 1060 max_batt_temp 127 "INVALID" ;
+VAL_ 1061 unk0 0 "OK" ;
+VAL_ 1061 hv_battery_state 1 "CHARGING" 2 "UNKNOWN" 3 "INIT" 4 "IDLE" 5 "DRIVE" 7 "INVALID" ;
+VAL_ 1061 contactor_open 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1061 remaining_capacity 511 "INVALID" ;
+VAL_ 1061 IDA 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1061 unk1 0 "OK" ;
+VAL_ 1061 SM1F 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1061 unk2 0 "OK" ;
+VAL_ 1061 hv_iso_resistance 16383 "INVALID" ;
+VAL_ 1061 max_cell 511 "INVALID" ;
+VAL_ 1061 min_cell 511 "INVALID" ;
+VAL_ 1062 unk0 0 "OK" ;
+VAL_ 1062 unk1 0 "OK" ;
+VAL_ 1062 relay_state 0 "INVALID" 1 "CLOSED" 2 "OPEN" 3 "PRE" ;
+VAL_ 1062 unk2 0 "OK" ;
+VAL_ 1093 unk0 0 "OK" ;
+VAL_ 1093 SM1F 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1093 HVBF1 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1093 HVBF2 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1093 HVBPC 0 "UNSET" 1 "FALSE" 2 "TRUE" 3 "INVALID" ;
+VAL_ 1093 key_answer 85 "A" 170 "B" ;
+VAL_ 1093 max_batt_temp 127 "INVALID" ;
+VAL_ 1093 max_cell 511 "INVALID" ;
+VAL_ 1093 min_cell 511 "INVALID" ;
+VAL_ 1093 unk1 0 "OK" ;
 

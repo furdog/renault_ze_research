@@ -1,0 +1,273 @@
+{
+    "dbcFiles": [
+        "renault_ze.dbc"
+    ],
+    "format": "savvycan-dashboard",
+    "pages": [
+        {
+            "columns": 12,
+            "name": "Page 1",
+            "widgets": [
+                {
+                    "decimals": -1,
+                    "h": 2,
+                    "showUnit": true,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x1C7",
+                            "signal": "PWM"
+                        }
+                    ],
+                    "smooth": true,
+                    "staleMs": 2000,
+                    "sweep": 240,
+                    "type": "gauge",
+                    "w": 3,
+                    "x": 3,
+                    "y": 0
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x1C7",
+                            "signal": "status"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 0,
+                    "y": 0
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x42F",
+                            "signal": "ac_current"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 3,
+                    "y": 2
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x42F",
+                            "signal": "ac_voltage"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 0,
+                    "y": 2
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x426",
+                            "signal": "OT"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 6,
+                    "y": 0
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x426",
+                            "signal": "wake_up_active"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 9,
+                    "y": 0
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x426",
+                            "signal": "relay_state"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 6,
+                    "y": 2
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x423",
+                            "signal": "bcb_request"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 0,
+                    "y": 4
+                },
+                {
+                    "decimals": -1,
+                    "h": 2,
+                    "showUnit": true,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x425",
+                            "signal": "hv_battery_state"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 9,
+                    "y": 4
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x423",
+                            "signal": "ignition_on"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 3,
+                    "y": 4
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x423",
+                            "signal": "dcdc_active"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 6,
+                    "y": 4
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x424",
+                            "signal": "EOCR"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 0,
+                    "y": 6
+                },
+                {
+                    "decimals": -1,
+                    "h": 2,
+                    "showUnit": true,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x425",
+                            "signal": "contactor_open"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 3,
+                    "y": 6
+                },
+                {
+                    "h": 2,
+                    "signals": [
+                        {
+                            "bus": -1,
+                            "file": "renault_ze.dbc",
+                            "message": "x155",
+                            "signal": "current"
+                        }
+                    ],
+                    "staleMs": 2000,
+                    "type": "value",
+                    "w": 3,
+                    "x": 6,
+                    "y": 6
+                }
+            ]
+        }
+    ],
+    "triggers": [
+        {
+            "alert": true,
+            "alertSeconds": 0,
+            "condition": "formula",
+            "cooldownMs": 0,
+            "enabled": true,
+            "expression": "OT",
+            "flash": true,
+            "holdMs": 0,
+            "inputs": [
+                {
+                    "bus": -1,
+                    "file": "renault_ze.dbc",
+                    "message": "x426",
+                    "name": "OT",
+                    "signal": "OT"
+                }
+            ],
+            "marker": false,
+            "name": "Trigger",
+            "severity": "alarm",
+            "sound": true,
+            "when": "becomes"
+        }
+    ],
+    "version": 1
+}

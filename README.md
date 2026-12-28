@@ -9,11 +9,11 @@
 >
 > Logs are available at `logs/` and fully documented (see: `logs/README.md`)
 >
-> DBC file is available `renault_ze.dbc`
+> Third party research data available at `resources/`
 
 > [!NOTE]
 No LLM has been used in this research. All the data gained below is
-my own effort.
+a legacy of research done before me, as well as my own effort.
 
 Researching various renault ZE vehicles, since there's not much info
 about of them on the internet. And it's either very fragmented, incorrect
@@ -88,7 +88,7 @@ The initial research is based on logs:
 
 #### Diagram
 ```C
-| 0x1C7, BCB, 10ms period, essential                                           | Brief
+| 0x1C7, BCB, 10ms period, significance is unknown                             | Brief
 | B0          | B1          | B2        | B3          | B4         | B5        | Byte index
 | 00 00 00 00 | 10 00 00 11 | 1111 1111 | 11 00 111 0 | 1111 111 0 | 0000 0000 | Initial value
 | AA AA AA AA | AA AA AA ?? | ???? ???? | ?? ?? BBB ? | CCCC CCC ? | ???? ???? | Signal ID
@@ -116,11 +116,22 @@ is set to `1111111b`.
 
 Looks like signal `C` may report `PWM` value, but unconfirmed.
 
-### Frame 0x428 (WIP)
-### Frame 0x429 (WIP)
+I've also have found that vehicle doesn't really care much about this message
+
+### Frame 0x428
+7 byte dlc in old vehicles
+8 byte dlc in in Z.E. 33 models (from around 2017 onward)
+
+### Frame 0x429
+Static for all vehicles. Importance has not been proven.
+Not found in Z.E. 33 models (from around 2017 onward)
+
+#### After wake up
+> FF FF FF FF FF 3F 3F FF
+
 ### Frame 0x4F7 (WIP)
 
-### Frame 0x42F (WIP)
+### Frame 0x42F
 Introduced in Z.E. 33 models (from around 2017 onward)
 
 The initial research is based on logs:

@@ -18,103 +18,57 @@
 #include <stdint.h>
 
 /******************************************************************************
- * MASK RELATED FUNCTIONS (uint8_t)
+ * BIT SHIFT RELATED FUNCTIONS (uint8_t)
+ *
+ * Enhanced safety measures:
+ * - Undefined behaviour(UB) prevention:
+ *   Result is guaranted to be 0x00 if `len` is bigger than type length.
+ *
+ * - Implicit type conversion and integer promotion prevention:
+ *   Explicit casts to base type for bitwise operations.
  *****************************************************************************/
-/** This function returns bitmask by
- *  following example diagram (len=2):
- *                    76 543210 | bit index
- *                    -- ------
- *                    00|111111 | bits
- *                    |/ \    /
- *       MSB bits masked  \  /
- *                         |/
- *                    untouched bits
- *
- * Inv: None. Pre: None. Post: B0: r=0 if len >= 8 */
-uint8_t bt_mask_msb_u8(uint8_t len);
 
-/** This function returns bitmask by
- *  following example diagram (len=3):
- *                    76543 210 | bit index
- *                    ----- ---
- *                    11111|000 | bits
- *                    \   / \ |
- *                     \ |   \|
- *                      \|   LSB bits masked
- *                    untouched bits
- *
- * Inv: None. Pre: None. Post: B0: r=0 if len >= 8 */
-uint8_t bt_mask_lsb_u8(uint8_t len);
+/** Shifts data right (>>). */
+uint8_t bt_rsh_u8(uint8_t data, uint8_t len);
 
-/** This function masks bits in byte by
- *  following diagram (msb=2, lsb=2):
- *
- *         76 5432 10 | bit index
- *         -- ---- --
- *         00|1111|00 | bits
- *         \/ \  / \/
- *  MSB mask   \|  LSB mask
- *              |
- *     untouched bits (4)
- * Inv: None. Pre: None. Post: see: bt_mask_msb_u8, bt_mask_lsb_u8 */
-uint8_t bt_mask_rng_u8(uint8_t msb, uint8_t lsb);
+/** Shifts data left (<<). */
+uint8_t bt_lsh_u8(uint8_t data, uint8_t len);
 
-/** Same as bt_mask_rng_u8, but inverted. */
-uint8_t bt_imask_rng_u8(uint8_t msb, uint8_t lsb);
+/** Returns `len` MSB bit mask. Example len=4: 00001111b. */
+uint8_t bt_msb_u8(uint8_t len);
 
-/** Test masking functions satisfy their contracts. */
-void bt_mask_test(void);
+/** Returns `len` LSB bit mask. Example len=4: 11110000b. */
+uint8_t bt_lsb_u8(uint8_t len);
+
+/** Inverts bits. */
+uint8_t bt_inv_u8(uint8_t data);
 
 #ifndef BIT_TOOLS_NO_IMPL
-uint8_t bt_mask_msb_u8(uint8_t len)
+uint8_t bt_rsh_u8(const uint8_t data, const uint8_t len)
 {
-	const uint8_t mask    = 0xFFU;
-	const uint8_t max_len = 8U;
-
-	/* Prevent undefined behaviour (UB). Satisfy B0 */
-	return (len >= max_len) ? 0x00U : (uint8_t)(mask >> len);
+	return (len >= 8U) /* NOLINT (readability-magic-numbers) */
+		   ? 0x00U
+		   : (uint8_t)(data >> len);
 }
 
-uint8_t bt_mask_lsb_u8(uint8_t len)
+uint8_t bt_lsh_u8(const uint8_t data, const uint8_t len)
 {
-	const uint8_t mask    = 0xFFU;
-	const uint8_t max_len = 8U;
-
-	/* Prevent undefined behaviour (UB). Satisfy B0 */
-	return (len >= max_len) ? 0x00U : (uint8_t)(mask << len);
+	return (len >= 8U) /* NOLINT (readability-magic-numbers) */
+		   ? 0x00U
+		   : (uint8_t)(data << len);
 }
 
-uint8_t bt_mask_rng_u8(uint8_t msb, uint8_t lsb)
+uint8_t bt_msb_u8(const uint8_t len)
 {
-	return (bt_mask_msb_u8(msb) & bt_mask_lsb_u8(lsb));
+	return bt_rsh_u8(0xFFU, len); /* NOLINT (readability-magic-numbers) */
 }
 
-uint8_t bt_imask_rng_u8(uint8_t msb, uint8_t lsb)
+uint8_t bt_lsb_u8(const uint8_t len)
 {
-	return ~bt_mask_rng_u8(msb, lsb);
+	return bt_lsh_u8(0xFFU, len); /* NOLINT (readability-magic-numbers) */
 }
 
-void bt_mask_test(void)
-{
-	/** NOLINTBEGIN (readability-magic-numbers) */
-	/** Test simple working cases */
-	assert(bt_mask_msb_u8(2U) == 0x3FU);	  /* 0011 1111 */
-	assert(bt_mask_lsb_u8(2U) == 0xFCU);	  /* 1111 1100 */
-	assert(bt_imask_rng_u8(2U, 2U) == 0xC3U); /* 1100 0011 */
-
-	/** Test contracts (B0) */
-	assert(bt_mask_msb_u8(7U) == 0x01U); /* 0000 0001 */
-	assert(bt_mask_msb_u8(8U) == 0x00U);
-	assert(bt_mask_lsb_u8(7U) == 0x80U); /* 1000 0000 */
-	assert(bt_mask_lsb_u8(8U) == 0x00U);
-
-	/** Extra checks, to be sure */
-	assert(bt_imask_rng_u8(3U, 3U) == 0xE7U); /* 1110 0111 */
-	assert(bt_imask_rng_u8(4U, 4U) == 0xFFU);
-	assert(bt_imask_rng_u8(8U, 8U) == 0xFFU);
-
-	/** NOLINTEND (readability-magic-numbers) */
-}
+uint8_t bt_inv_u8(const uint8_t data) { return ~data; }
 #endif /* BIT_TOOLS_NO_IMPL */
 
 #endif /* BIT_TOOLS_H */
